@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Open work links (*.rylo.cc, *.ryloom.com, the company GitHub org) in the Chrome profile signed in to your @rylo.com account.
+# Open work links (Rylo domains, claude.ai, github.com, the Google Cloud console) in the Chrome profile signed in to your @rylo.com account.
 #
 # Finicky's own `profile` option needs to read Chrome's "Local State" file, which
 # device management blocks on Rylo Macs (it then silently opens the wrong profile).
@@ -39,10 +39,7 @@ export default {
   defaultBrowser: "Google Chrome",
   handlers: [
     {
-      match: [
-        /^https?:\/\/([^\/]+\.)?(rylo\.cc|ryloom\.com)([\/:?#]|$)/,
-        /^https?:\/\/github\.com\/talknagish([\/?#]|$)/i,
-      ],
+      match: /^https?:\/\/([^\/]+\.)?(rylo\.cc|rylo\.com|rylo\.services|ryloom\.com|claude\.ai|github\.com|console\.cloud\.google\.com)([\/:?#]|$)/,
       browser: { name: $(jq -n --arg app "$APP" '$app'), appType: "path" },
     },
   ],
